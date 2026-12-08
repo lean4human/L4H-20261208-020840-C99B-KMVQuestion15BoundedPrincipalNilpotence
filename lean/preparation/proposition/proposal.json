@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be any field, and let $A$ be a $K$-vector space with a bilinear multiplication and a natural (Hamel) basis $B=(e_i)_{i\\in I}$ of arbitrary cardinality such that $e_i e_j=0$ for $i\\ne j$.",
+      "id": "evolution-algebra",
+      "lean_fragment": "∀ (K : Type u) (V : Type v) (ι : Type w)\n    [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) (b : Module.Basis ι K V),\n    (∀ i j, i ≠ j → μ (b i) (b j) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $A$ is finitely generated as a possibly nonassociative, nonunital $K$-algebra.",
+      "id": "finite-generation",
+      "lean_fragment": "Q15.FinitelyGenerated μ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $p_1(x)=x$ and $p_{r+1}(x)=p_r(x)x$ for $r\\ge 1$. Assume $A$ is finitely generated as a possibly nonassociative, nonunital $K$-algebra. Suppose there is an integer $N\\ge1$ with $p_N(x)=0$ for every $x\\in A$.",
+      "id": "bounded-principal",
+      "lean_fragment": "(∃ n : ℕ, ∀ x, Q15.principalIter μ x n = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For linear subspaces $U,W$ write $UW=\\operatorname{span}_K\\{uw:u\\in U,w\\in W\\}$. Define the ordinary lower powers by $A^1=A$ and $A^m=\\sum_{r=1}^{m-1}A^r A^{m-r}$ for $m\\ge2$. Must $A$ be nilpotent, that is, does some integer $m\\ge1$ satisfy $A^m=0$?",
+      "id": "ordinary-nilpotence",
+      "lean_fragment": "∃ m : ℕ, 0 < m ∧ Q15.ordinaryPower μ m = ⊥",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3c8b4717c03f26091cd22d3f16bbe05e7b012340",
+  "reading": {
+    "en": {
+      "contribution": "The target preserves the original finitely generated hypothesis and asks for ordinary nilpotence over arbitrary fields and Hamel natural bases.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel, arXiv:2610.22248v1 (15 October 2026), §2.2.2, Question 15, second clause, printed and PDF p. 22. Theorem 5 credits [30,36,48] for the finite-dimensional principal-power criterion. Proposition 9 concerns plenary powers. The status cites [28] for Hilbert evolution algebras and [114] for ring-valued examples. Fixed trureturing revision 5946c2135a8058501e3e5253290a7f766ae1443c records the unrestricted positive resolution in PrincipalNilGraph.ordinaryPower_eq_bot_of_bounded_principal. Attribution of the exact question follows the cited source year and earlier worldwide priority is unverified.",
+      "motivation": "Uniform vanishing of principal powers must control products of arbitrary elements and every parenthesization.",
+      "statement": "Let $K$ be any field, and let $A$ be a $K$-vector space with a bilinear multiplication and a natural (Hamel) basis $B=(e_i)_{i\\in I}$ of arbitrary cardinality such that $e_i e_j=0$ for $i\\ne j$. Write $p_1(x)=x$ and $p_{r+1}(x)=p_r(x)x$ for $r\\ge 1$. Assume $A$ is finitely generated as a possibly nonassociative, nonunital $K$-algebra. Suppose there is an integer $N\\ge1$ with $p_N(x)=0$ for every $x\\in A$. For linear subspaces $U,W$ write $UW=\\operatorname{span}_K\\{uw:u\\in U,w\\in W\\}$. Define the ordinary lower powers by $A^1=A$ and $A^m=\\sum_{r=1}^{m-1}A^r A^{m-r}$ for $m\\ge2$. Must $A$ be nilpotent, that is, does some integer $m\\ge1$ satisfy $A^m=0$?",
+      "title": "KMV Question 15(b): Bounded principal nilness and nilpotence for finitely generated evolution algebras"
+    },
+    "zh": {
+      "contribution": "题面保留有限生成假设，涵盖任意域和任意基数的自然 Hamel 基，并要求某个正整数次数的普通下幂为零。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González、Antonio Viruel，arXiv:2610.22248v1（2026年10月15日），§2.2.2 第15问第二句，第22页。定理5记载有限维的主幂零性判据，命题9处理全幂。原文所引 [28] 涉及 Hilbert 演化代数，[114] 涉及系数环。固定 trureturing 提交 5946c2135a8058501e3e5253290a7f766ae1443c 中的 PrincipalNilGraph.ordinaryPower_eq_bot_of_bounded_principal 给出任意维数下的肯定解答及量化界，世界范围的最早优先权尚未核实。",
+      "motivation": "共同主幂恒等式能否控制任意元素及全部括号化的乘积，是原问题的核心。",
+      "statement": "设 $K$ 为任意域，$A$ 为带双线性乘法的 $K$-向量空间，具有任意基数的自然 Hamel 基 $B=(e_i)_{i\\in I}$，满足 $i\\ne j$ 时 $e_ie_j=0$。定义主幂（principal powers）$p_1(x)=x$，且对 $r\\ge 1$ 有 $p_{r+1}(x)=p_r(x)x$。 假设 $A$ 作为可非结合、无须单位元的 $K$-代数有限生成。若存在整数 $N\\ge1$，使每个 $x\\in A$ 均满足 $p_N(x)=0$，则定义线性子空间的乘积 $UW=\\operatorname{span}_K\\{uw:u\\in U,w\\in W\\}$，以及普通下幂 $A^1=A$、$m\\ge2$ 时 $A^m=\\sum_{r=1}^{m-1}A^r A^{m-r}$。问 $A$ 是否必为幂零代数，即存在整数 $m\\ge1$ 使 $A^m=0$？",
+      "title": "Kaygorodov、Martín González、Viruel 第15问（二）有限生成演化代数的有界主幂零性与幂零性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-020840-C99B-KMVQuestion15BoundedPrincipalNilpotence",
+  "review_scope": {
+    "boundary_cases": "The zero algebra, empty natural basis, empty generating set, and common exponent one are permitted. The zero degree used for recursion is excluded from the conclusion. For every field, including F₂, a nonzero one-dimensional zero-product algebra satisfies the hypotheses.",
+    "correspondence": {
+      "conclusion": "Some positive ordinary lower power of the entire algebra equals zero, including all binary bracketings.",
+      "correspondence": "The positive principal exponent N corresponds bijectively to n=N−1. The finite generation definition is equivalent to the generated subalgebra being all of V. Finite supremum of product spans implements the paper definition at each degree, with 0<m excluding the recursion-only zero degree.",
+      "definitions": "A Hamel basis and bilinear product with vanishing mixed basis products define an evolution algebra. Finite generation is closure under vector operations and multiplication. Iterations give p_(n+1), and ordinary lower powers sum the product spans over every positive degree split.",
+      "hypotheses": "The domain is any field and arbitrary algebraic natural-basis dimension, with finite generation and a single common positive principal exponent.",
+      "reviewer": "site-review-bEITStVoFRDYGp0u3yK-K_wr8bVKo_XnY2m_lQ6v6wE",
+      "scope": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel, arXiv:2610.22248v1 (15 October 2026), §2.2.2, Question 15, second clause, printed and PDF p. 22. Theorem 5 credits [30,36,48] for the finite-dimensional principal-power criterion. Proposition 9 concerns plenary powers. The status cites [28] for Hilbert evolution algebras and [114] for ring-valued examples. Fixed trureturing revision 5946c2135a8058501e3e5253290a7f766ae1443c records the unrestricted positive resolution in PrincipalNilGraph.ordinaryPower_eq_bot_of_bounded_principal. Attribution of the exact question follows the cited source year and earlier worldwide priority is unverified.",
+      "source_statement": "The frozen target expresses the second interrogative of Question 15 in arXiv:2610.22248v1, p. 22, with principal powers as defined in Theorem 5 and §1.5 and the ordinary lower powers of §1.1."
+    },
+    "dependencies": "The frozen target uses only Mathlib. The adapter pins trureturing 5946c2135a8058501e3e5253290a7f766ae1443c and imports PrincipalNilGraph. Its ordinaryPower_eq_bot_of_bounded_principal theorem covers independent field, vector and basis-index universes and all bracketings. The adapter increases the common exponent by one to handle N=1 and proves equality of ordinary powers by strong induction.",
+    "domains": "The field K, module V and index type ι are independently universally quantified in universes u, v and w.",
+    "nonvacuity": "Take V=K with basis 1 and μ=0. It is finitely generated by 1 and has common principal exponent two, while A^1 is nonzero and A^2 vanishes.",
+    "preparer": "site-publication-3c8b4717c03f26091cd22d3f16bbe05e7b012340",
+    "reviewer": "site-review-bEITStVoFRDYGp0u3yK-K_wr8bVKo_XnY2m_lQ6v6wE",
+    "source_sha256": "d1a7ab8e18379aa0ecb45cc8f2dc072b2a4400093a7f3ee209f0be74f77f32bb",
+    "target_digest": "c93f47748aff840012c33d67c4e2938bf6515d2deeb3591486be380afd7fa16c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "§2.2.2, Question 15 (Nil versus nilpotent), second clause, printed p. 22 / PDF p. 22. Is a finitely generated evolution algebra which is nil of bounded index (with respect to principal powers) necessarily nilpotent?",
+    "path": "README.md",
+    "prior_credit": "Theorem 5 records the finite-dimensional principal-power result credited to [30, 36, 48]. Section 1.5 cites Tian and Zou [114] for coefficient rings with nilpotent elements, and Cadavid, Rodríguez and Vidal [28] for Hilbert evolution algebras. Proposition 9 gives a plenary-power counterexample. The repository-derived implication and its quantitative strengthening for Hamel evolution algebras are recorded in trureturing at the pinned revision. Earlier worldwide priority is unverified.",
+    "revision": "3c8b4717c03f26091cd22d3f16bbe05e7b012340",
+    "sha256": "d1a7ab8e18379aa0ecb45cc8f2dc072b2a4400093a7f3ee209f0be74f77f32bb"
+  },
+  "source_digest": "d1a7ab8e18379aa0ecb45cc8f2dc072b2a4400093a7f3ee209f0be74f77f32bb",
+  "sources": {
+    "README.md": {
+      "sha256": "d1a7ab8e18379aa0ecb45cc8f2dc072b2a4400093a7f3ee209f0be74f77f32bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nQuestion 15, second clause, arXiv:2610.22248v1, §2.2.2, p. 22.\nPower definitions adapted from trureturing, Apache-2.0, revision\n5946c2135a8058501e3e5253290a7f766ae1443c, PrincipalNilGraph.lean and\nNilpotencySpectrumRefutation.lean.\n-/\n\nuniverse u v w\n\n/-- The principal power with exponent n+1; at n=0 the value is x. -/\ndef Q15.principalIter {K : Type u} {V : Type v}\n    [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) (x : V) (n : ℕ) : V :=\n  (fun y => μ y x)^[n] x\n\n/-- A finite set generates V if every multiplication-closed linear subspace\n    containing it is all of V. -/\ndef Q15.FinitelyGenerated {K : Type u} {V : Type v}\n    [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  ∃ S : Finset V, ∀ U : Submodule K V,\n    (∀ x ∈ S, x ∈ U) → (∀ x ∈ U, ∀ y ∈ U, μ x y ∈ U) → U = ⊤\n\n/-- The linear span of products with one factor from each subspace. -/\ndef Q15.productSpace {K : Type u} {V : Type v}\n    [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) (U W : Submodule K V) : Submodule K V :=\n  Submodule.span K {z | ∃ x ∈ U, ∃ y ∈ W, μ x y = z}\n\n/-- Ordinary lower powers include every positive split.\n    Degree zero is defined only for recursion and is excluded from nilpotence. -/\ndef Q15.ordinaryPower {K : Type u} {V : Type v}\n    [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) : ℕ → Submodule K V\n  | 0 => ⊥\n  | 1 => ⊤\n  | n + 2 => ⨆ i : Fin (n + 1), Q15.productSpace μ\n      (Q15.ordinaryPower μ (i.val + 1)) (Q15.ordinaryPower μ (n + 1 - i.val))\ntermination_by n => n\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type u) (V : Type v) (ι : Type w)\n    [Field K] [AddCommGroup V] [Module K V]\n    (μ : V →ₗ[K] V →ₗ[K] V) (b : Module.Basis ι K V),\n    (∀ i j, i ≠ j → μ (b i) (b j) = 0) →\n    Q15.FinitelyGenerated μ →\n    (∃ n : ℕ, ∀ x, Q15.principalIter μ x n = 0) →\n    ∃ m : ℕ, 0 < m ∧ Q15.ordinaryPower μ m = ⊥\n",
+    "state": "preparing",
+    "target_digest": "c93f47748aff840012c33d67c4e2938bf6515d2deeb3591486be380afd7fa16c"
+  },
+  "target_id": "proposition"
+}
