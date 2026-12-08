@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-020840-C99B-KMVQuestion15BoundedPrincipalNilpotence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K$ be any field, and let $A$ be a $K$-vector space with a bilinear multiplication and a natural (Hamel) basis $B=(e_i)_{i\\in I}$ of arbitrary cardinality such that $e_i e_j=0$ for $i\\ne j$. Write $p_1(x)=x$ and $p_{r+1}(x)=p_r(x)x$ for $r\\ge 1$. Assume $A$ is finitely generated as a possibly nonassociative, nonunital $K$-algebra. Suppose there is an integer $N\\ge1$ with $p_N(x)=0$ for every $x\\in A$. For linear subspaces $U,W$ write $UW=\\operatorname{span}_K\\{uw:u\\in U,w\\in W\\}$. Define the ordinary lower powers by $A^1=A$ and $A^m=\\sum_{r=1}^{m-1}A^r A^{m-r}$ for $m\\ge2$. Must $A$ be nilpotent, that is, does some integer $m\\ge1$ satisfy $A^m=0$?",
+          "title": "KMV Question 15(b): Bounded principal nilness and nilpotence for finitely generated evolution algebras",
+          "value": "The question links a uniform one-element power identity to simultaneous vanishing of all products with sufficiently many factors, across every bracketing and in arbitrary dimension."
+        },
+        "zh": {
+          "statement": "设 $K$ 为任意域，$A$ 为带双线性乘法的 $K$-向量空间，具有任意基数的自然 Hamel 基 $B=(e_i)_{i\\in I}$，满足 $i\\ne j$ 时 $e_ie_j=0$。定义主幂（principal powers）$p_1(x)=x$，且对 $r\\ge 1$ 有 $p_{r+1}(x)=p_r(x)x$。 假设 $A$ 作为可非结合、无须单位元的 $K$-代数有限生成。若存在整数 $N\\ge1$，使每个 $x\\in A$ 均满足 $p_N(x)=0$，则定义线性子空间的乘积 $UW=\\operatorname{span}_K\\{uw:u\\in U,w\\in W\\}$，以及普通下幂 $A^1=A$、$m\\ge2$ 时 $A^m=\\sum_{r=1}^{m-1}A^r A^{m-r}$。问 $A$ 是否必为幂零代数，即存在整数 $m\\ge1$ 使 $A^m=0$？",
+          "title": "Kaygorodov、Martín González、Viruel 第15问（二）有限生成演化代数的有界主幂零性与幂零性",
+          "value": "该问题联系统一的一元主幂恒等式与任意维数下足够长的所有括号化乘积同时为零的性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "§2.2.2, Question 15 (Nil versus nilpotent), second clause, printed p. 22 / PDF p. 22. Is a finitely generated evolution algebra which is nil of bounded index (with respect to principal powers) necessarily nilpotent?",
+        "path": "README.md",
+        "prior_credit": "Theorem 5 records the finite-dimensional principal-power result credited to [30, 36, 48]. Section 1.5 cites Tian and Zou [114] for coefficient rings with nilpotent elements, and Cadavid, Rodríguez and Vidal [28] for Hilbert evolution algebras. Proposition 9 gives a plenary-power counterexample. The repository-derived implication and its quantitative strengthening for Hamel evolution algebras are recorded in trureturing at the pinned revision. Earlier worldwide priority is unverified.",
+        "revision": "3c8b4717c03f26091cd22d3f16bbe05e7b012340",
+        "sha256": "d1a7ab8e18379aa0ecb45cc8f2dc072b2a4400093a7f3ee209f0be74f77f32bb"
+      },
+      "state": "preparing",
+      "target_digest": "c93f47748aff840012c33d67c4e2938bf6515d2deeb3591486be380afd7fa16c"
+    }
+  }
 }
